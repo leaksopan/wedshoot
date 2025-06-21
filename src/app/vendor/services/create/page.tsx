@@ -10,7 +10,6 @@ import { AppLayout } from '@/components/AppLayout'
 interface VendorInfo {
   id: string
   business_name: string
-  category_id: string
 }
 
 interface ServiceFormData {
@@ -79,7 +78,7 @@ export default function CreateServicePage() {
     try {
       const { data: vendor, error } = await supabase
         .from('vendors')
-        .select('id, business_name, category_id')
+        .select('id, business_name')
         .eq('user_id', user.id)
         .single()
 
@@ -420,7 +419,6 @@ export default function CreateServicePage() {
         max_guests: parseInt(formData.max_guests, 10) || null,
         images: imageUrls,
         vendor_id: vendorInfo.id,
-        category_id: vendorInfo.category_id,
         is_active: true,
         is_featured: false
       }
